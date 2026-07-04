@@ -1,0 +1,57 @@
+.testi {
+  background: var(--bg);
+  padding: 100px 52px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.testi__heading {
+  font-size: clamp(1.9rem,3.5vw,3.2rem); font-weight:300;
+  letter-spacing:-0.03em; margin-bottom:72px;
+  max-width:1200px; margin-left:auto; margin-right:auto;
+  color: var(--white);
+}
+
+.testi__grid {
+  display:grid; grid-template-columns:1fr 1px 1fr;
+  max-width:1100px; margin:0 auto 80px;
+}
+.testi__grid::after {
+  content:''; background:rgba(255,255,255,0.1);
+  grid-column:2; grid-row:1;
+}
+
+
+.testi__stars {
+  display: flex; gap: 4px; justify-content: center;
+  margin-bottom: 20px;
+}
+.testi__card { padding: 0 64px 0 0; }
+.testi__card:last-child { padding: 0 0 0 64px; }
+
+.testi__quote {
+  font-size: clamp(0.95rem,1.38vw,1.08rem); font-weight:300;
+  line-height:1.8; color:rgba(255,255,255,0.9);  /* high contrast */
+  margin-bottom:32px; font-style:normal; text-align:center;
+}
+.testi__hi { color: var(--green); font-weight:400; }
+
+.testi__cap  { text-align:center; }
+.testi__name { font-size:1rem; font-weight:500; color:var(--white); margin-bottom:4px; }
+.testi__co   { font-size:0.68rem; font-weight:400; letter-spacing:0.12em; color:var(--text-dim); text-transform:uppercase; }
+
+.stats {
+  display:flex; flex-wrap:wrap; justify-content:space-between;
+  max-width:1100px; margin:0 auto;
+  padding-top:60px; border-top:1px solid var(--border-subtle); gap:24px;
+}
+.stat  { display:flex; flex-direction:column; align-items:center; flex:1; min-width:120px; gap:8px; text-align:center; }
+.stat__v { font-size:clamp(1.8rem,3vw,2.8rem); font-weight:600; letter-spacing:-0.03em; color:var(--white); line-height:1; }
+.stat__l { font-size:0.78rem; font-weight:300; color:rgba(255,255,255,0.55); line-height:1.4; max-width:120px; }
+
+@media(max-width:768px){
+  .testi { padding:80px 24px; }
+  .testi__grid { grid-template-columns:1fr; gap:56px; }
+  .testi__grid::after { display:none; }
+  .testi__card,.testi__card:last-child { padding:0; }
+  .testi__card:last-child { border-top:1px solid var(--border-subtle); padding-top:48px; }
+}

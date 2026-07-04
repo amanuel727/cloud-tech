@@ -1,0 +1,37 @@
+.faq { background:var(--bg); padding:80px 52px 100px; border-top:1px solid var(--border-subtle); }
+
+.faq__head { text-align:center; margin-bottom:64px; }
+.faq__title { font-size:clamp(2rem,4vw,3.6rem); font-weight:300; letter-spacing:-0.04em; margin-bottom:12px; }
+.faq__sub   { font-size:1rem; font-weight:300; color:var(--text-muted); }
+
+.faq__list  { list-style:none; max-width:700px; margin:0 auto; }
+.faq__list li { border-bottom:1px solid rgba(255,255,255,0.08); }
+
+.faq-item__q {
+  width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:24px 0; background:none; border:none; cursor:pointer;
+  font-family:inherit; font-size:0.9rem; font-weight:400; letter-spacing:-0.01em;
+  color:rgba(255,255,255,0.8); line-height:1.45; text-align:left;
+  transition:color 0.2s;
+}
+.faq-item__q:hover { color:var(--white); }
+.faq-item--open .faq-item__q { color:var(--white); }
+
+.faq-item__chevron {
+  flex-shrink:0; color:rgba(255,255,255,0.45);
+  transition:transform 0.35s cubic-bezier(0.16,1,0.3,1), color 0.2s;
+}
+.faq-item--open .faq-item__chevron { transform:rotate(180deg); color:var(--green); }
+
+/* CSS custom-property driven height — set by useEffect */
+.faq-item__body {
+  overflow:hidden;
+  max-height: var(--h, 0px);
+  transition: max-height 0.42s cubic-bezier(0.16,1,0.3,1);
+}
+.faq-item__body p {
+  font-size:0.9rem; font-weight:300; color:var(--text-muted);
+  line-height:1.75; padding-bottom:24px; max-width:580px;
+}
+
+@media(max-width:768px){ .faq{ padding:60px 24px 80px; } }

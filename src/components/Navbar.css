@@ -1,0 +1,70 @@
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 52px;
+  transition: background 0.35s, backdrop-filter 0.35s, padding 0.35s, border-color 0.35s;
+  border-bottom: 1px solid transparent;
+}
+.nav--solid {
+  background: rgba(5,5,5,0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 12px 52px;
+  border-bottom-color: rgba(255,255,255,0.07);
+}
+
+.nav__brand { display: flex; align-items: center; }
+
+.nav__links {
+  display: flex; align-items: center; gap: 44px;
+  list-style: none;
+}
+.nav__link {
+  font-size: 0.88rem; font-weight: 400;
+  color: rgba(255,255,255,0.82);
+  transition: color 0.2s;
+}
+.nav__link:hover { color: var(--white); }
+
+.nav__cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 22px;
+  border: 1.5px solid rgba(255,255,255,0.7); border-radius: 4px;
+  font-size: 0.76rem; font-weight: 500; letter-spacing: 0.04em;
+  color: var(--white);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+.nav__cta:hover { background: var(--white); color: var(--bg); border-color: var(--white); }
+.nav__cta .arrow { font-size: 1.1rem; transition: transform 0.2s; }
+.nav__cta:hover .arrow { transform: translateX(3px); }
+
+.nav__burger {
+  display: none; flex-direction: column; gap: 5px; padding: 4px;
+}
+.nav__burger span {
+  display: block; width: 24px; height: 2px;
+  background: var(--white); border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform-origin: center;
+}
+.nav__burger--x span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav__burger--x span:nth-child(2) { opacity: 0; }
+.nav__burger--x span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 768px) {
+  .nav { padding: 16px 24px; }
+  .nav--solid { padding: 12px 24px; }
+  .nav__burger { display: flex; }
+  .nav__links {
+    position: fixed; inset: 0;
+    flex-direction: column; justify-content: center; gap: 36px;
+    background: rgba(5,5,5,0.97); backdrop-filter: blur(20px);
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+    padding: 80px 32px 32px; pointer-events: none;
+  }
+  .nav__links--open { transform: translateX(0); pointer-events: all; }
+  .nav__link { font-size: 1.5rem; }
+  .nav__cta  { font-size: 0.9rem; padding: 14px 28px; }
+}

@@ -1,0 +1,66 @@
+.foot {
+  background: var(--bg);
+  border-top: 1px solid var(--border-green);
+  padding: 72px 52px 40px;
+  position: relative; overflow: hidden;
+}
+
+.foot__top {
+  position:relative; display:flex; align-items:flex-start;
+  justify-content:space-between; gap:48px; margin-bottom:64px;
+}
+
+/* Brand block */
+.foot__brand { display:flex; flex-direction:column; gap:12px; }
+.foot__tagline {
+  font-size:0.82rem; font-weight:300;
+  color:var(--text-muted); max-width:200px; line-height:1.5;
+}
+.foot__email {
+  font-size:0.82rem; font-weight:400; color:var(--green);
+  transition:opacity 0.2s;
+}
+.foot__email:hover { opacity:0.75; }
+
+/* Nav cols */
+.foot__cols { display:flex; gap:80px; }
+.foot__col-h {
+  font-size:0.68rem; font-weight:500; letter-spacing:0.1em;
+  text-transform:uppercase; color:var(--text-dim); margin-bottom:20px;
+}
+.foot__col ul { list-style:none; display:flex; flex-direction:column; gap:12px; }
+.foot__col a {
+  font-size:0.9rem; font-weight:300; color:rgba(255,255,255,0.72);
+  transition:color 0.2s; letter-spacing:-0.01em;
+}
+.foot__col a:hover { color:var(--green); }
+
+/* Social links with icon */
+.foot__social-link {
+  display:flex; align-items:center; gap:9px;
+}
+.foot__social-icon {
+  display:flex; align-items:center; justify-content:center;
+  color:rgba(255,255,255,0.45);
+  transition:color 0.2s;
+}
+.foot__social-link:hover .foot__social-icon { color:var(--green); }
+
+/* Bottom bar */
+.foot__bottom {
+  position:relative; display:flex; align-items:center;
+  justify-content:space-between; gap:24px; flex-wrap:wrap;
+  padding-top:32px; border-top:1px solid var(--border-subtle);
+}
+.foot__copy { font-size:0.78rem; font-weight:300; color:var(--text-dim); }
+.foot__legal { display:flex; align-items:center; gap:12px; }
+.foot__legal a { font-size:0.78rem; font-weight:300; color:var(--text-dim); transition:color 0.2s; }
+.foot__legal a:hover { color:var(--white); }
+.foot__legal span { font-size:0.78rem; color:rgba(255,255,255,0.12); }
+
+@media(max-width:768px){
+  .foot { padding:48px 24px 32px; }
+  .foot__top { flex-direction:column; gap:40px; }
+  .foot__bottom { flex-direction:column; align-items:flex-start; gap:14px; }
+  .foot__cols { gap:40px; flex-wrap:wrap; }
+}

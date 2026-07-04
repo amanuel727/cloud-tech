@@ -1,0 +1,107 @@
+/* ══════════════════════════════════════════
+   PROBLEM SECTION
+   Each line is tall so only one sits
+   near the viewport centre at a time.
+══════════════════════════════════════════ */
+.prob {
+  background: var(--bg-pitch);
+  /* Extra top/bottom padding so first and last lines
+     can reach the viewport centre while scrolling */
+  padding-top: 20vh;
+  padding-bottom: 0;
+}
+
+/* ── Individual spotlight line ── */
+.prob__line {
+  min-height: 72vh;           /* tall enough to isolate each line */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  /* JS drives filter/opacity/transform inline —
+     will-change hints browser to composite on GPU */
+  will-change: filter, opacity, transform;
+  transform-origin: center center;
+  /* Smooth transitions between rAF frames */
+  transition:
+    filter    0.12s linear,
+    opacity   0.12s linear,
+    transform 0.12s linear;
+}
+
+.prob__text {
+  font-size: clamp(1.6rem, 3.8vw, 2.8rem);
+  font-weight: 300;
+  line-height: 1.28;
+  letter-spacing: -0.028em;
+  color: var(--white);
+  max-width: 800px;
+  text-align: center;
+  /* Prevent the text itself from inheriting transforms weirdly */
+  backface-visibility: hidden;
+}
+
+/* ══════════════════════════════════════════
+   RESOLUTION / CTA BLOCK
+   Not blurred — it's the payoff moment.
+   Strong green glow rising from below.
+══════════════════════════════════════════ */
+.prob__resolve {
+  padding: 120px 24px 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Solid dark-green backdrop */
+.prob__resolve::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-dark-green);
+  border-top: 1px solid var(--border-green);
+  pointer-events: none;
+}
+
+.prob__resolve-brand { margin-bottom: 4px; position: relative; opacity: 0.85; }
+
+.prob__resolve-title {
+  position: relative;
+  font-size: clamp(2.2rem, 5.5vw, 4.4rem);
+  font-weight: 300; letter-spacing: -0.03em; color: var(--white);
+  line-height: 1.1;
+}
+
+.prob__resolve-tag {
+  position: relative;
+  font-size: clamp(0.9rem,1.2vw,1.05rem);
+  font-weight: 600; color: var(--white);
+}
+
+.prob__resolve-body {
+  position: relative;
+  font-size: clamp(0.95rem,1.4vw,1.1rem); font-weight: 300;
+  color: rgba(255,255,255,0.82); line-height: 1.72; max-width: 500px;
+}
+.prob__resolve-body strong { font-weight: 600; color: var(--white); }
+
+/* ── Divider line above resolve block ── */
+.prob::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 80px;
+  background: rgba(12,196,129,0.4);
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .prob { padding-top: 12vh; }
+  .prob__line { min-height: 60vh; padding: 30px 20px; }
+  .prob__text { font-size: clamp(1.3rem,5vw,1.9rem); }
+  .prob__resolve { padding: 80px 20px 100px; }
+}

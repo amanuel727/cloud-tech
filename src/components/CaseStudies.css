@@ -1,0 +1,84 @@
+.cases {
+  background: var(--bg);
+  padding: 100px 52px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cases__head {
+  text-align: center;
+  margin-bottom: 64px;
+}
+.cases__title {
+  font-size: clamp(1.8rem,3.5vw,3rem);
+  font-weight: 300; letter-spacing: -0.03em; margin-bottom: 12px;
+}
+.cases__sub {
+  font-size: 1rem; font-weight: 300;
+  color: var(--text-muted);
+}
+
+.cases__grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.cc {
+  display: flex; flex-direction: column;
+  border-radius: 14px; overflow: hidden;
+  border: 1px solid rgba(12,196,129,0.1);
+  background: rgba(10,18,14,0.8);
+  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1),
+              border-color 0.3s, box-shadow 0.3s;
+  cursor: default;
+}
+.cc:hover {
+  transform: translateY(-8px);
+  border-color: rgba(12,196,129,0.3);
+  box-shadow: 0 24px 48px rgba(0,0,0,0.5), 0 0 40px rgba(12,196,129,0.06);
+}
+
+.cc__img {
+  height: 180px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; padding: 24px;
+}
+.cc__icon-wrap {
+  opacity: 0.85;
+  transition: transform 0.35s, opacity 0.35s;
+}
+.cc:hover .cc__icon-wrap { transform: scale(1.12); opacity: 1; }
+
+.cc__metric {
+  position: absolute; bottom: 14px; right: 16px;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em;
+  color: var(--green);
+  background: rgba(12,196,129,0.1);
+  border: 1px solid rgba(12,196,129,0.25);
+  border-radius: 20px; padding: 4px 12px;
+}
+
+.cc__body { padding: 24px 24px 28px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+
+.cc__label {
+  font-size: 0.62rem; font-weight: 500; letter-spacing: 0.14em;
+  color: var(--green); text-transform: uppercase;
+}
+.cc__title {
+  font-size: 0.98rem; font-weight: 500;
+  color: var(--white); line-height: 1.4; letter-spacing: -0.015em;
+}
+.cc__desc {
+  font-size: 0.84rem; font-weight: 300;
+  color: rgba(255,255,255,0.65); line-height: 1.68; flex: 1;
+}
+
+@media (max-width: 960px) {
+  .cases__grid { grid-template-columns: 1fr 1fr; }
+  .cases { padding: 80px 24px; }
+}
+@media (max-width: 600px) {
+  .cases__grid { grid-template-columns: 1fr; }
+}
